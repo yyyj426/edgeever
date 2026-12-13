@@ -62,39 +62,33 @@ body {
 }
 
 .edgeever-html-content h1 {
-  margin: 1.75rem 0 0.85rem;
-  font-size: 1.875rem;
-  line-height: 1.26;
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.6rem;
 }
 
 .edgeever-html-content h2 {
   margin: 1.5rem 0 0.65rem;
-  font-size: 1.5rem;
-  line-height: 1.3;
+  font-size: 1.35rem;
 }
 
 .edgeever-html-content h3 {
   margin: 1.25rem 0 0.55rem;
-  font-size: 1.25rem;
-  line-height: 1.35;
+  font-size: 1.15rem;
 }
 
 .edgeever-html-content h4 {
   margin: 1.15rem 0 0.5rem;
-  font-size: 1.125rem;
-  line-height: 1.38;
+  font-size: 1.05rem;
 }
 
 .edgeever-html-content h5 {
   margin: 1.05rem 0 0.45rem;
-  font-size: 1.0625rem;
-  line-height: 1.4;
+  font-size: 1rem;
 }
 
 .edgeever-html-content h6 {
   margin: 0.95rem 0 0.4rem;
-  font-size: 1rem;
-  line-height: 1.42;
+  font-size: 0.95rem;
 }
 
 .edgeever-html-content p {
@@ -335,20 +329,6 @@ body {
 .edgeever-html-content .tableWrapper {
   max-width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-@media (max-width: 640px) {
-  .edgeever-html-content .tableWrapper th,
-  .edgeever-html-content .tableWrapper td {
-    min-width: 7rem;
-    overflow-wrap: break-word;
-    word-break: normal;
-  }
-
-  .edgeever-html-content .tableWrapper th {
-    word-break: keep-all;
-  }
 }
 
 .edgeever-html-content .tiptap-mathematics-render[data-type="block-math"] {

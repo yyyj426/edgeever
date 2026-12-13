@@ -7,37 +7,30 @@ const editorSource = readFileSync(
 );
 
 describe("mobile TipTap table layout contract", () => {
-  test("sizes 1-3 column tables by content with readable minimum widths", () => {
-    expect(editorSource).toContain(
-      ".edgeever-editor-content table:has(> colgroup > col:first-child:nth-last-child(-n+3))",
+  test.each([
+    ["col:first-child:last-child", "100cqi"],
+    ["col:first-child:nth-last-child(2)", "50cqi"],
+    ["col:first-child:nth-last-child(3)", "calc(100cqi / 3)"],
+    ["col:first-child:nth-last-child(4)", "25cqi"],
+  ])("fills the content width for a table matched by %s", (columnSelector, expectedWidth) => {
+    const selector = `.edgeever-editor-content table:has(> colgroup > ${columnSelector})`;
+    const selectorStart = editorSource.indexOf(selector);
+
+    expect(selectorStart).toBeGreaterThanOrEqual(0);
+    expect(editorSource.slice(selectorStart, selectorStart + selector.length + 100)).toContain(
+      `--mobile-table-column-width: ${expectedWidth};`,
     );
-    expect(editorSource).toContain("--mobile-table-min-column-width: 5.5rem;");
-    expect(editorSource).toContain("--mobile-table-min-column-width: 6.5rem;");
-    expect(editorSource).not.toContain("--mobile-table-column-width: 25cqi;");
   });
 
-  test("expands 4+ column tables to readable column widths and scrolls inside the wrapper", () => {
+  test("keeps wide tables readable and scrolls them inside the wrapper", () => {
     expect(editorSource).toContain(
-      ".edgeever-editor-content table:has(> colgroup > col:first-child:nth-last-child(n+4))",
+      "--mobile-table-column-width: clamp(4.25rem, 24cqi, 10rem);",
     );
-    expect(editorSource).toContain(
-      "--mobile-table-column-width: clamp(7.5rem, 38cqi, 12rem);",
-    );
-    expect(editorSource).toContain("width: max-content;");
     expect(editorSource).toMatch(
       /\.edgeever-editor-content \.tableWrapper \{[\s\S]*?overflow-x: auto;/,
     );
     expect(editorSource).toMatch(
       /\.edgeever-editor-content table \{[\s\S]*?min-width: 100%;/,
     );
-  });
-
-  test("avoids splitting words or CJK headers mid-character inside table cells", () => {
-    const tableCssStart = editorSource.indexOf(".edgeever-editor-content .tableWrapper");
-    const tableCss = editorSource.slice(tableCssStart, tableCssStart + 3600);
-    expect(tableCss).toContain("overflow-wrap: break-word;");
-    expect(tableCss).toContain("word-break: normal;");
-    expect(tableCss).toContain("word-break: keep-all;");
-    expect(tableCss).not.toContain("overflow-wrap: anywhere;");
   });
 });

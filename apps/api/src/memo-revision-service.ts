@@ -4,7 +4,6 @@ import {
   docToMarkdown,
   docToText,
   emptyDoc,
-  getTablePageField,
   parseTableDocument,
   type MemoDetail,
   type MemoRevision,
@@ -38,7 +37,6 @@ export type MemoRevisionRow = {
 };
 
 export type MemoRevisionSourceRow = {
-  row_table_id?: string | null;
   id: string;
   revision: number;
   title: string | null;
@@ -209,8 +207,7 @@ export const restoreMemoRevision = async (
   const tags = parseJsonArray(revision.tags_json);
   const contentJson = parseDoc(revision.content_json);
   const contentMarkdown = revision.content_markdown || docToMarkdown(contentJson);
-  if (dependencies.updateMemoRecord && (current.row_table_id || current.shared_table_revision != null ||
-    Boolean(getTablePageField(parseTableDocument(current.content_markdown))) ||
+  if (dependencies.updateMemoRecord && (current.shared_table_revision != null ||
     (parseTableDocument(contentMarkdown) && await readActiveTableStorage(db, workspaceId, memoId)))) {
     const result = await dependencies.updateMemoRecord(db, workspaceId, memoId, {
       expectedRevision: current.revision,

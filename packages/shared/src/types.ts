@@ -54,7 +54,6 @@ export type MemoSummary = {
 };
 
 export type MemoDetail = MemoSummary & {
-  rowPage?: { tableId: string; recordId: string };
   contentJson: TiptapDoc;
   contentMarkdown: string;
   contentText: string;
@@ -444,10 +443,6 @@ export type SharedWithMeOwner = {
   id: string;
   username: string;
   displayName: string | null;
-};
-
-export type SharedWithMeSummary = {
-  hasShared: boolean;
 };
 
 export type SharedWithMeNotebook = {
