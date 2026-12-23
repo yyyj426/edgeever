@@ -810,12 +810,10 @@ export const CreateMemoModal = ({
     deleteResource,
     downloadResource,
     loadEditorResource,
-    loadVideoThumbnail,
     openResourceWithApp,
     renameResource,
     saveResourceAs,
     selectResource,
-    selectVideo,
   } = useMobileEditorResourceActions({
     baseUrl,
     canMutate: canMutateEditorResource,
@@ -823,7 +821,6 @@ export const CreateMemoModal = ({
     editorRef,
     onLoadFailure: imageLoadFailureNotifier,
     onSelect: setResourceTarget,
-    onSelectVideo: setVideoTarget,
     resolvedLocale,
     resourceCacheRef: resourceDataUrlCacheRef,
     sessionBaseUrl: session?.baseUrl,
@@ -863,9 +860,7 @@ export const CreateMemoModal = ({
       onAiCancel={cancelSelectionAi}
       onAiRequest={requestSelectionAi}
       onResourcePress={selectResource}
-      onVideoPreview={selectVideo}
       onLoadResource={loadEditorResource}
-      onLoadVideoThumbnail={loadVideoThumbnail}
       onPickImage={pickAndUploadImage}
       onRecordAudio={recordAndUploadAudio}
       onReady={async (elapsedMs) => {
@@ -880,7 +875,7 @@ export const CreateMemoModal = ({
       locale={resolvedLocale}
       theme={resolvedTheme}
     />
-  ) : null), [aiPromptsJson, baseUrl, cancelSelectionAi, draftLoaded, editorStartup.attempt, loadEditorResource, loadVideoThumbnail, pushBodyToEditor, requestSelectionAi, resolvedLocale, resolvedTheme, scheduleBodyKeyboard, selectResource, selectVideo]);
+  ) : null), [aiPromptsJson, baseUrl, cancelSelectionAi, draftLoaded, editorStartup.attempt, loadEditorResource, pushBodyToEditor, requestSelectionAi, resolvedLocale, resolvedTheme, scheduleBodyKeyboard, selectResource]);
 
   return (
     <SafeAreaView edges={["top", "left", "right", "bottom"]} style={styles.createMemoSafeArea}>
